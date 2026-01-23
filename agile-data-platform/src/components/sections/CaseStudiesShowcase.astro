@@ -1,0 +1,37 @@
+---
+import Section from '@components/ui/Section.astro';
+import CaseCard from '@components/ui/CaseCard.astro';
+import Button from '@components/ui/Button.astro';
+import { loadYaml } from '@utils/yaml-loader';
+
+const cases = loadYaml('cases.yaml');
+
+const featuredCases = cases.cases.slice(0, 3);
+---
+
+<Section
+  id="cases"
+  title="成功案例"
+  subtitle="客户实践"
+  background="gray"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+    {featuredCases.map((caseStudy: any) => (
+      <CaseCard
+        title={caseStudy.title}
+        organization={caseStudy.organization}
+        category={caseStudy.category}
+        summary={caseStudy.summary}
+        tags={caseStudy.tags}
+        image={caseStudy.image}
+        metrics={caseStudy.metrics}
+      />
+    ))}
+  </div>
+  
+  <div class="text-center">
+    <Button href="/cases" variant="outline" size="lg">
+      查看全部案例
+    </Button>
+  </div>
+</Section>

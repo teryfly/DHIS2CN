@@ -1,0 +1,58 @@
+---
+import { loadYaml } from '@utils/yaml-loader';
+
+const navigation = loadYaml('navigation.yaml');
+---
+
+<div id="mobile-menu" class="fixed inset-0 z-50 hidden">
+  <div class="fixed inset-0 bg-black bg-opacity-50" id="mobile-menu-backdrop"></div>
+  <div class="fixed right-0 top-0 bottom-0 w-64 bg-white shadow-xl transform translate-x-full transition-transform duration-300" id="mobile-menu-panel">
+    <div class="p-6">
+      <button id="mobile-menu-close" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <nav class="mt-8">
+        <ul class="space-y-4">
+          {navigation.header.map((item: any) => (
+            <li>
+              <a
+                href={item.href}
+                class="block py-2 text-gray-700 hover:text-primary-600 font-medium transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<script>
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileMenuPanel = document.getElementById('mobile-menu-panel');
+  const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+  const mobileMenuClose = document.getElementById('mobile-menu-close');
+  const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+
+  function openMobileMenu() {
+    mobileMenu?.classList.remove('hidden');
+    setTimeout(() => {
+      mobileMenuPanel?.classList.remove('translate-x-full');
+    }, 10);
+  }
+
+  function closeMobileMenu() {
+    mobileMenuPanel?.classList.add('translate-x-full');
+    setTimeout(() => {
+      mobileMenu?.classList.add('hidden');
+    }, 300);
+  }
+
+  mobileMenuToggle?.addEventListener('click', openMobileMenu);
+  mobileMenuClose?.addEventListener('click', closeMobileMenu);
+  mobileMenuBackdrop?.addEventListener('click', closeMobileMenu);
+</script>

@@ -1,0 +1,24 @@
+import { defineConfig } from 'astro/config';
+import tailwind from '@astrojs/tailwind';
+import mdx from '@astrojs/mdx';
+
+export default defineConfig({
+  integrations: [
+    tailwind(),
+    mdx()
+  ],
+  output: 'static',
+  build: {
+    inlineStylesheets: 'auto'
+  },
+  image: {
+    service: {
+      entrypoint: 'astro/assets/services/sharp'
+    }
+  },
+  vite: {
+    ssr: {
+      noExternal: ['js-yaml']
+    }
+  }
+});

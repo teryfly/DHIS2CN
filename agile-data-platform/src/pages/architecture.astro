@@ -1,0 +1,295 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/sections/Hero.astro';
+import Section from '@components/ui/Section.astro';
+import Card from '@components/ui/Card.astro';
+import Button from '@components/ui/Button.astro';
+
+const techStack = [
+  { category: '后端框架', items: ['Java Spring Boot', 'Hibernate ORM', 'Apache Tomcat'] },
+  { category: '数据库', items: ['PostgreSQL 12+', 'PostGIS扩展', 'Redis缓存'] },
+  { category: '前端技术', items: ['React 18', 'Angular 15', 'TypeScript'] },
+  { category: '移动端', items: ['Android SDK', 'Kotlin', 'Jetpack Compose'] },
+  { category: 'API协议', items: ['RESTful API', 'OAuth 2.0', 'WebSocket'] },
+  { category: '数据格式', items: ['JSON', 'XML', 'CSV', 'GeoJSON'] },
+];
+
+const systemLayers = [
+  {
+    name: '展现层',
+    description: 'Web应用、移动应用、数据门户',
+    technologies: ['React/Angular', 'Android/iOS App', 'Dashboard'],
+    color: 'from-blue-500 to-blue-600',
+  },
+  {
+    name: '应用层',
+    description: '数据采集、追踪管理、分析可视化、消息推送',
+    technologies: ['Data Entry', 'Tracker', 'Analytics', 'Messaging'],
+    color: 'from-green-500 to-green-600',
+  },
+  {
+    name: '服务层',
+    description: 'RESTful API、数据分析引擎、规则引擎',
+    technologies: ['300+ API Endpoints', 'OLAP Engine', 'Rule Engine'],
+    color: 'from-purple-500 to-purple-600',
+  },
+  {
+    name: '数据层',
+    description: 'PostgreSQL数据库、文件存储、缓存服务',
+    technologies: ['PostgreSQL', 'File Storage', 'Redis Cache'],
+    color: 'from-orange-500 to-orange-600',
+  },
+];
+
+const deploymentOptions = [
+  {
+    title: '单机部署',
+    subtitle: '适用于小规模试点',
+    icon: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+    specs: [
+      { label: 'CPU', value: '4核' },
+      { label: '内存', value: '16GB' },
+      { label: '存储', value: '500GB SSD' },
+      { label: '用户数', value: '5万' },
+      { label: '部署时间', value: '2小时' },
+    ],
+    features: ['快速部署', '成本低', '易维护'],
+  },
+  {
+    title: '集群部署',
+    subtitle: '适用于大规模应用',
+    icon: 'M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01',
+    specs: [
+      { label: 'CPU', value: '16核+' },
+      { label: '内存', value: '64GB+' },
+      { label: '存储', value: '2TB SSD RAID' },
+      { label: '用户数', value: '100万+' },
+      { label: '部署时间', value: '1-2天' },
+    ],
+    features: ['负载均衡', '高可用', '自动扩展'],
+  },
+  {
+    title: '云原生部署',
+    subtitle: '适用于弹性扩展',
+    icon: 'M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z',
+    specs: [
+      { label: '容器化', value: 'Docker' },
+      { label: '编排', value: 'Kubernetes' },
+      { label: '弹性', value: '自动伸缩' },
+      { label: '用户数', value: '无限制' },
+      { label: '部署时间', value: '4小时' },
+    ],
+    features: ['容器化', '微服务', 'DevOps'],
+  },
+];
+
+const performanceMetrics = [
+  { label: '并发用户数', value: '10,000+', icon: 'users', color: 'text-blue-600' },
+  { label: 'API响应时间', value: '<200ms', icon: 'zap', color: 'text-yellow-600' },
+  { label: '数据采集吞吐', value: '10,000条/秒', icon: 'database', color: 'text-green-600' },
+  { label: '数据存储容量', value: 'PB级', icon: 'server', color: 'text-purple-600' },
+  { label: 'Dashboard刷新', value: '<3秒', icon: 'refresh', color: 'text-orange-600' },
+  { label: '移动端离线', value: '10万+记录', icon: 'smartphone', color: 'text-pink-600' },
+];
+
+const securityFeatures = [
+  {
+    title: '数据安全',
+    items: ['HTTPS/TLS 1.2+加密传输', 'AES-256数据库加密', '敏感数据脱敏', '定期自动备份'],
+  },
+  {
+    title: '访问控制',
+    items: ['多因素认证(2FA)', 'SSO单点登录', 'IP白名单', '操作审计日志'],
+  },
+  {
+    title: '合规性',
+    items: ['等保2.0认证', 'ISO 27001体系', 'GDPR数据保护', 'HL7 FHIR标准'],
+  },
+];
+---
+
+<BaseLayout
+  title="平台架构 - 敏捷开发数据底座"
+  description="了解敏捷开发数据底座的技术架构、部署方案和性能指标"
+>
+  <Hero
+    title="平台架构"
+    subtitle="技术架构"
+    description="基于成熟开源框架，构建灵活可扩展的数据平台"
+  />
+
+  <!-- 技术架构 -->
+  <Section
+    id="technical-architecture"
+    title="技术架构"
+    subtitle="四层架构设计"
+    background="white"
+  >
+    <div class="max-w-5xl mx-auto mb-12">
+      <div class="space-y-4">
+        {systemLayers.map((layer, index) => (
+          <Card variant="elevated">
+            <div class="flex items-center gap-6">
+              <div class={`w-16 h-16 bg-gradient-to-br ${layer.color} rounded-xl flex items-center justify-center flex-shrink-0 text-white font-bold text-2xl`}>
+                {index + 1}
+              </div>
+              <div class="flex-1">
+                <h3 class="text-xl font-bold text-gray-900 mb-1">{layer.name}</h3>
+                <p class="text-gray-600 mb-3">{layer.description}</p>
+                <div class="flex flex-wrap gap-2">
+                  {layer.technologies.map((tech) => (
+                    <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+
+    <!-- 技术栈 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {techStack.map((stack) => (
+        <Card>
+          <h4 class="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+            <svg class="w-5 h-5 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            {stack.category}
+          </h4>
+          <ul class="space-y-2">
+            {stack.items.map((item) => (
+              <li class="text-sm text-gray-600 pl-7">{item}</li>
+            ))}
+          </ul>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 部署架构 -->
+  <Section
+    id="deployment-architecture"
+    title="部署架构"
+    subtitle="三种部署方案"
+    background="gray"
+  >
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {deploymentOptions.map((option) => (
+        <Card variant="elevated" hoverable={true} class="h-full">
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={option.icon} />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-1">{option.title}</h3>
+            <p class="text-sm text-gray-500">{option.subtitle}</p>
+          </div>
+          
+          <div class="space-y-3 mb-6">
+            {option.specs.map((spec) => (
+              <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                <span class="text-sm text-gray-600">{spec.label}</span>
+                <span class="text-sm font-semibold text-primary-600">{spec.value}</span>
+              </div>
+            ))}
+          </div>
+          
+          <div class="border-t border-gray-200 pt-4">
+            <div class="flex flex-wrap gap-2">
+              {option.features.map((feature) => (
+                <span class="px-3 py-1 bg-primary-100 text-primary-700 text-xs font-medium rounded-full">
+                  {feature}
+                </span>
+              ))}
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 性能指标 -->
+  <Section
+    id="performance"
+    title="性能指标"
+    subtitle="企业级性能保障"
+    background="white"
+  >
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+      {performanceMetrics.map((metric) => (
+        <Card variant="bordered" hoverable={true}>
+          <div class="text-center">
+            <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <svg class={`w-6 h-6 ${metric.color}`} fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div class="text-2xl font-bold text-gray-900 mb-1">{metric.value}</div>
+            <div class="text-xs text-gray-600">{metric.label}</div>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 安全与合规 -->
+  <Section
+    id="security"
+    title="安全与合规"
+    subtitle="多层安全保障"
+    background="gray"
+  >
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {securityFeatures.map((feature) => (
+        <Card variant="elevated">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-gradient-primary rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900">{feature.title}</h3>
+          </div>
+          <ul class="space-y-2">
+            {feature.items.map((item) => (
+              <li class="flex items-start gap-2 text-sm text-gray-600">
+                <svg class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- CTA -->
+  <Section background="gradient">
+    <div class="text-center max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+        准备好开始了吗？
+      </h2>
+      <p class="text-xl text-gray-600 mb-8">
+        我们的技术团队随时为您提供专业的架构咨询和部署支持
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <Button href="/product" variant="primary" size="lg">
+          查看产品功能
+        </Button>
+        <Button href="/cases" variant="outline" size="lg">
+          查看成功案例
+        </Button>
+        <Button href="/resources#contact" variant="outline" size="lg">
+          联系技术专家
+        </Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

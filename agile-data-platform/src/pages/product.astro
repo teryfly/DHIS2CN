@@ -1,0 +1,252 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/sections/Hero.astro';
+import Section from '@components/ui/Section.astro';
+import ModulesOverview from '@components/sections/ModulesOverview.astro';
+import Card from '@components/ui/Card.astro';
+import Button from '@components/ui/Button.astro';
+import { loadYaml } from '@utils/yaml-loader';
+
+const advantages = loadYaml('advantages.yaml');
+
+const scenarios = [
+  {
+    title: '区域健康信息平台',
+    description: '构建市-县-乡-村多级数据中心，实现区域健康数据统一管理',
+    icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6',
+    features: ['多级组织架构', '数据分级管理', '权限分级控制', '区域数据汇总'],
+  },
+  {
+    title: '医疗机构运营管理',
+    description: '支撑医院运营监测、质量控制、绩效考核等管理需求',
+    icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01',
+    features: ['国考指标管理', '科室绩效考核', '质量监控预警', '运营数据分析'],
+  },
+  {
+    title: '公共卫生项目管理',
+    description: '疾病监测、免疫规划、慢病管理等公卫项目数字化',
+    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+    features: ['传染病监测', '免疫规划管理', '慢病筛查随访', '项目效果评估'],
+  },
+  {
+    title: '慢病管理系统',
+    description: '个案全程追踪、智能随访提醒、效果评估分析',
+    icon: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z',
+    features: ['患者档案管理', '分级分类管理', '随访提醒推送', '健康效果评价'],
+  },
+  {
+    title: '医疗数据统计分析',
+    description: '多维数据分析、指标监测、决策支持',
+    icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
+    features: ['多维数据透视', '指标自动计算', '趋势预测分析', '可视化报表'],
+  },
+  {
+    title: '健康档案管理',
+    description: '居民健康档案建立、维护、共享',
+    icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
+    features: ['电子健康档案', '数据标准统一', '信息安全共享', '全生命周期管理'],
+  },
+];
+
+const keyFeatures = [
+  {
+    title: '零编码配置',
+    description: '通过图形化界面配置数据元、指标、规则，无需编程即可构建业务系统',
+    icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
+  },
+  {
+    title: '多维数据模型',
+    description: '支持聚合数据、个案追踪、事件捕获等多种数据采集模式',
+    icon: 'M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4',
+  },
+  {
+    title: '强大分析引擎',
+    description: '内置OLAP多维分析、数据透视、趋势预测等分析功能',
+    icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
+  },
+  {
+    title: '灵活可视化',
+    description: '提供30+种图表类型和自定义仪表盘，支持大屏展示',
+    icon: 'M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z',
+  },
+  {
+    title: '移动优先设计',
+    description: '原生支持Android/iOS移动应用和离线数据采集',
+    icon: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z',
+  },
+  {
+    title: '开放API体系',
+    description: '提供完整的RESTful API，支持第三方系统集成',
+    icon: 'M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
+  },
+];
+---
+
+<BaseLayout
+  title="产品介绍 - 敏捷开发数据底座"
+  description="了解敏捷开发数据底座的核心功能、技术优势和应用场景"
+>
+  <Hero
+    title="产品介绍"
+    subtitle="基于DHIS2的本地化平台"
+    description="面向医疗健康领域的开放式数据平台，专为复杂业务场景下的数据采集、管理、分析和可视化而设计"
+  />
+
+  <!-- 产品定位 -->
+  <Section
+    id="positioning"
+    title="产品定位"
+    subtitle="开放式健康数据平台"
+    background="white"
+  >
+    <div class="max-w-4xl mx-auto">
+      <Card variant="elevated" padding="lg">
+        <p class="text-lg text-gray-700 leading-relaxed mb-8">
+          敏捷开发数据底座是一套面向医疗健康领域的<strong class="text-primary-600">开放式数据平台</strong>，
+          专为复杂业务场景下的数据采集、管理、分析和可视化而设计。产品基于灵活的<strong class="text-primary-600">元数据配置架构</strong>，
+          支持快速构建各类健康信息管理系统，<strong class="text-primary-600">无需编写大量代码</strong>即可满足动态变化的业务需求。
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="text-center p-6 bg-gradient-to-br from-primary-50 to-primary-100 rounded-xl">
+            <div class="text-5xl font-bold text-primary-600 mb-2">200+</div>
+            <div class="text-gray-700 font-medium">国家使用</div>
+            <div class="text-sm text-gray-500 mt-1">全球验证</div>
+          </div>
+          <div class="text-center p-6 bg-gradient-to-br from-secondary-50 to-secondary-100 rounded-xl">
+            <div class="text-5xl font-bold text-secondary-600 mb-2">2.73亿</div>
+            <div class="text-gray-700 font-medium">服务人群</div>
+            <div class="text-sm text-gray-500 mt-1">大规模实践</div>
+          </div>
+          <div class="text-center p-6 bg-gradient-to-br from-primary-50 to-primary-100 rounded-xl">
+            <div class="text-5xl font-bold text-primary-600 mb-2">100+</div>
+            <div class="text-gray-700 font-medium">预制应用</div>
+            <div class="text-sm text-gray-500 mt-1">开箱即用</div>
+          </div>
+        </div>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- 核心特性 -->
+  <Section
+    id="key-features"
+    title="核心特性"
+    subtitle="六大核心能力"
+    background="gray"
+  >
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {keyFeatures.map((feature) => (
+        <Card hoverable={true}>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-gradient-primary rounded-lg flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={feature.icon} />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-gray-900 mb-2">{feature.title}</h3>
+              <p class="text-sm text-gray-600">{feature.description}</p>
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 核心优势 -->
+  <Section
+    id="advantages"
+    title="核心优势"
+    subtitle="四大优势体系"
+    background="white"
+  >
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {[advantages.technical, advantages.business, advantages.cost, advantages.ecosystem].map((category: any) => (
+        <Card variant="elevated" padding="lg">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-gradient-primary rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900">{category.title}</h3>
+          </div>
+          <div class="space-y-3">
+            {category.items.map((item: any) => (
+              <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg hover:bg-primary-50 transition-colors">
+                <svg class="w-5 h-5 text-primary-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <div>
+                  <h4 class="font-semibold text-gray-900 mb-1">{item.title}</h4>
+                  <p class="text-sm text-gray-600">{item.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 功能模块 -->
+  <ModulesOverview />
+
+  <!-- 适用场景 -->
+  <Section
+    id="scenarios"
+    title="适用场景"
+    subtitle="六大应用领域"
+    background="gray"
+  >
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {scenarios.map((scenario) => (
+        <Card hoverable={true}>
+          <div class="flex items-start gap-4 mb-4">
+            <div class="w-12 h-12 bg-gradient-primary rounded-lg flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={scenario.icon} />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-gray-900 mb-2">{scenario.title}</h3>
+              <p class="text-sm text-gray-600">{scenario.description}</p>
+            </div>
+          </div>
+          <div class="border-t border-gray-200 pt-4">
+            <div class="flex flex-wrap gap-2">
+              {scenario.features.map((feature) => (
+                <span class="px-3 py-1 bg-primary-50 text-primary-700 text-xs font-medium rounded-full">
+                  {feature}
+                </span>
+              ))}
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- CTA -->
+  <Section background="gradient">
+    <div class="text-center max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+        立即开始您的数字化转型之旅
+      </h2>
+      <p class="text-xl text-gray-600 mb-8">
+        基于全球验证的DHIS2平台，快速构建符合中国本土需求的健康信息系统
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <Button href="/architecture" variant="primary" size="lg">
+          查看技术架构
+        </Button>
+        <Button href="/cases" variant="outline" size="lg">
+          查看成功案例
+        </Button>
+        <Button href="/resources#contact" variant="outline" size="lg">
+          联系我们
+        </Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

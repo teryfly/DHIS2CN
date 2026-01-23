@@ -1,0 +1,47 @@
+---
+import Section from '@components/ui/Section.astro';
+import Card from '@components/ui/Card.astro';
+
+export interface Props {
+  variant?: 'technical' | 'deployment' | 'dataflow';
+}
+
+const { variant = 'technical' } = Astro.props;
+
+const diagrams = {
+  technical: {
+    title: '技术架构',
+    description: '系统分层架构设计',
+    image: '/assets/images/diagrams/architecture-technical.svg',
+  },
+  deployment: {
+    title: '部署架构',
+    description: '灵活的部署方案',
+    image: '/assets/images/diagrams/architecture-deployment.svg',
+  },
+  dataflow: {
+    title: '数据流程',
+    description: '数据处理循环模型',
+    image: '/assets/images/diagrams/data-flow.svg',
+  },
+};
+
+const currentDiagram = diagrams[variant];
+---
+
+<Section background="white">
+  <Card variant="elevated" padding="lg">
+    <div class="text-center mb-8">
+      <h3 class="text-2xl font-bold text-gray-900 mb-2">{currentDiagram.title}</h3>
+      <p class="text-gray-600">{currentDiagram.description}</p>
+    </div>
+    <div class="bg-gray-50 rounded-lg p-8">
+      <img
+        src={currentDiagram.image}
+        alt={currentDiagram.title}
+        class="w-full h-auto mx-auto"
+        style="max-width: 900px;"
+      />
+    </div>
+  </Card>
+</Section>

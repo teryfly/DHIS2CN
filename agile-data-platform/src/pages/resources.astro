@@ -1,0 +1,233 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/sections/Hero.astro';
+import Section from '@components/ui/Section.astro';
+import ContactSection from '@components/sections/ContactSection.astro';
+import Card from '@components/ui/Card.astro';
+const docs = [
+  {
+    title: '产品白皮书',
+    description: '详细了解产品功能、架构和应用场景',
+    link: '#',
+  },
+  {
+    title: '用户手册',
+    description: '系统使用指南和操作说明',
+    link: '#',
+  },
+  {
+    title: '管理员指南',
+    description: '系统配置、维护和管理文档',
+    link: '#',
+  },
+  {
+    title: 'API文档',
+    description: 'RESTful API接口文档和示例',
+    link: '#api',
+  },
+  {
+    title: '开发者指南',
+    description: '二次开发、插件开发指南',
+    link: '#',
+  },
+  {
+    title: '视频教程',
+    description: '系统操作视频教程和培训资料',
+    link: '#',
+  },
+];
+---
+<BaseLayout
+  title="资源中心 - 敏捷开发数据底座"
+  description="获取产品文档、下载资源、API文档和技术支持"
+>
+  <Hero
+    title="资源中心"
+    subtitle="文档与支持"
+    description="获取产品文档、下载资源和技术支持"
+  />
+  <Section
+    id="docs"
+    title="文档中心"
+    background="white"
+  >
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {docs.map((doc) => (
+        <Card hoverable={true}>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-gray-900 mb-2">{doc.title}</h3>
+              <p class="text-sm text-gray-600 mb-3">{doc.description}</p>
+              <a href={doc.link} class="text-primary-600 hover:text-primary-700 text-sm font-medium">
+                查看详情 →
+              </a>
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Section>
+  <Section
+    id="downloads"
+    title="下载中心"
+    background="gray"
+  >
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <Card variant="elevated">
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">移动应用</h3>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+            <div>
+              <div class="font-medium text-gray-900">Android应用</div>
+              <div class="text-sm text-gray-600">版本 v2.8.0</div>
+            </div>
+            <a href="#" class="btn btn-primary">下载</a>
+          </div>
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+            <div>
+              <div class="font-medium text-gray-900">iOS应用</div>
+              <div class="text-sm text-gray-600">版本 v2.8.0</div>
+            </div>
+            <a href="#" class="btn btn-primary">下载</a>
+          </div>
+        </div>
+      </Card>
+      <Card variant="elevated">
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">开发工具</h3>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+            <div>
+              <div class="font-medium text-gray-900">Java SDK</div>
+              <div class="text-sm text-gray-600">最新版本</div>
+            </div>
+            <a href="#" class="btn btn-primary">下载</a>
+          </div>
+          <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+            <div>
+              <div class="font-medium text-gray-900">JavaScript SDK</div>
+              <div class="text-sm text-gray-600">最新版本</div>
+            </div>
+            <a href="#" class="btn btn-primary">下载</a>
+          </div>
+        </div>
+      </Card>
+    </div>
+  </Section>
+  <Section
+    id="api"
+    title="API文档"
+    background="white"
+  >
+    <Card variant="elevated" padding="lg">
+      <h3 class="text-2xl font-semibold text-gray-900 mb-6">RESTful API</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div>
+          <h4 class="font-semibold text-gray-900 mb-3">API特性</h4>
+          <ul class="space-y-2 text-gray-600">
+            <li class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-primary-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+              <span>300+ API端点</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-primary-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+              <span>完整CRUD操作</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-primary-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+              <span>JSON/XML/CSV响应格式</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-primary-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+              <span>OAuth2认证</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-gray-900 mb-3">性能指标</h4>
+          <ul class="space-y-2 text-gray-600">
+            <li class="flex justify-between">
+              <span>并发请求</span>
+              <span class="font-semibold text-primary-600">10,000+</span>
+            </li>
+            <li class="flex justify-between">
+              <span>响应时间</span>
+              <span class="font-semibold text-primary-600">&lt;200ms</span>
+            </li>
+            <li class="flex justify-between">
+              <span>限流策略</span>
+              <span class="font-semibold text-primary-600">1,000/分钟</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-gray-50 rounded-lg p-6">
+        <h4 class="font-semibold text-gray-900 mb-3">示例代码</h4>
+        <pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>GET /api/dataElements
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Response:
+{`{
+  "dataElements": [
+    {
+      "id": "FTRrcoaog83",
+      "name": "体温",
+      "valueType": "NUMBER",
+      "aggregationType": "AVERAGE"
+    }
+  ]
+}`}</code></pre>
+      </div>
+    </Card>
+  </Section>
+  <Section
+    id="license"
+    title="开源协议"
+    background="gray"
+  >
+    <Card variant="elevated" padding="lg">
+      <div class="max-w-3xl mx-auto">
+        <h3 class="text-2xl font-semibold text-gray-900 mb-4">BSD开源协议</h3>
+        <p class="text-gray-600 mb-6">
+          敏捷开发数据底座基于DHIS2开源平台构建，遵循BSD开源协议。您可以自由使用、修改和分发本软件，
+          无需支付许可费用，但需保留版权声明和免责声明。
+        </p>
+        <div class="bg-primary-50 border-l-4 border-primary-600 p-6 rounded-lg">
+          <h4 class="font-semibold text-gray-900 mb-3">主要条款：</h4>
+          <ul class="space-y-2 text-gray-700">
+            <li class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-primary-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+              <span>允许商业使用和修改</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-primary-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+              <span>需保留版权和许可声明</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-primary-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+              <span>无供应商锁定，自主可控</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </Card>
+  </Section>
+  <ContactSection />
+</BaseLayout>

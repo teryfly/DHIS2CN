@@ -1,0 +1,49 @@
+---
+import Section from '@components/ui/Section.astro';
+import ModuleCard from '@components/ui/ModuleCard.astro';
+import Card from '@components/ui/Card.astro';
+import { loadYaml } from '@utils/yaml-loader';
+
+const modules = loadYaml('modules.yaml');
+---
+
+<Section
+  id="modules"
+  title="功能模块"
+  subtitle="11大核心模块"
+  background="white"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {modules.modules.map((module: any) => (
+      <ModuleCard
+        title={module.title}
+        description={module.description}
+        capabilities={module.capabilities}
+        icon={module.icon}
+      />
+    ))}
+    
+    <!-- 占位卡片：更多功能支持定制开发 -->
+    <Card variant="bordered" hoverable={true} class="h-full border-dashed border-2 border-primary-300 bg-primary-50/30">
+      <div class="flex flex-col items-center justify-center h-full text-center py-8">
+        <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mb-4">
+          <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">
+          更多功能
+        </h3>
+        <p class="text-gray-600 mb-4 px-4">
+          支持根据业务需求定制开发新功能模块
+        </p>
+        <a href="/resources#contact" class="text-primary-600 hover:text-primary-700 font-medium inline-flex items-center gap-2">
+          联系我们
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </Card>
+  </div>
+</Section>

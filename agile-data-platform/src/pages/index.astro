@@ -1,0 +1,200 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/sections/Hero.astro';
+import FeaturesGrid from '@components/sections/FeaturesGrid.astro';
+import CaseStudiesShowcase from '@components/sections/CaseStudiesShowcase.astro';
+import ArchitectureDiagram from '@components/sections/ArchitectureDiagram.astro';
+import Section from '@components/ui/Section.astro';
+import Card from '@components/ui/Card.astro';
+import Button from '@components/ui/Button.astro';
+import { loadYaml } from '@utils/yaml-loader';
+
+const site = loadYaml('site.yaml');
+const advantages = loadYaml('advantages.yaml');
+
+const stats = [
+  {
+    icon: 'globe',
+    value: '200+',
+    label: '国家使用',
+    description: '全球范围验证',
+  },
+  {
+    icon: 'users',
+    value: '2.73亿',
+    label: '服务人群',
+    description: '大规模实践',
+  },
+  {
+    icon: 'package',
+    value: '100+',
+    label: '预制应用',
+    description: '开箱即用',
+  },
+  {
+    icon: 'zap',
+    value: '50%+',
+    label: '成本降低',
+    description: '开源免费',
+  },
+];
+
+const dataFlowSteps = [
+  {
+    title: '数据建模',
+    description: '定义数据元、指标、组织架构等元数据',
+    icon: 'database',
+  },
+  {
+    title: '数据采集',
+    description: '多渠道数据录入，支持桌面端和移动端',
+    icon: 'edit',
+  },
+  {
+    title: '质量控制',
+    description: '验证规则、完整性检查、异常值检测',
+    icon: 'shield',
+  },
+  {
+    title: '数据分析',
+    description: 'OLAP分析、数据透视、指标计算',
+    icon: 'chart',
+  },
+  {
+    title: '可视化展示',
+    description: '图表、仪表盘、GIS地图、报表',
+    icon: 'eye',
+  },
+  {
+    title: '决策应用',
+    description: '数据驱动决策，支持业务优化',
+    icon: 'target',
+  },
+];
+---
+
+<BaseLayout>
+  <Hero
+    title={site.site.name}
+    subtitle={site.site.tagline}
+    description={site.site.description}
+    ctaButtons={[
+      { text: '产品介绍', href: '/product', variant: 'primary' },
+      { text: '查看案例', href: '/cases', variant: 'outline' },
+    ]}
+  />
+
+  <!-- 数据统计 -->
+  <Section background="white" padding="md">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      {stats.map((stat) => (
+        <Card variant="bordered" hoverable={true}>
+          <div class="text-center">
+            <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div class="text-3xl font-bold text-primary-600 mb-1">{stat.value}</div>
+            <div class="text-sm font-semibold text-gray-900 mb-1">{stat.label}</div>
+            <div class="text-xs text-gray-500">{stat.description}</div>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 核心优势 -->
+  <Section
+    id="advantages"
+    title="为什么选择我们"
+    subtitle="核心优势"
+    background="gray"
+  >
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {advantages.technical.items.map((item: any) => (
+        <Card hoverable={true} class="text-center">
+          <div class="w-14 h-14 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">{item.title}</h3>
+          <p class="text-gray-600 text-sm">{item.description}</p>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 数据处理流程 -->
+  <Section
+    id="data-flow"
+    title="数据处理流程"
+    subtitle="从采集到应用的完整闭环"
+    background="white"
+  >
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        {dataFlowSteps.map((step, index) => (
+          <div class="relative">
+            <Card hoverable={true}>
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-primary-600 text-white rounded-lg flex items-center justify-center flex-shrink-0 font-bold text-lg">
+                  {index + 1}
+                </div>
+                <div class="flex-1">
+                  <h3 class="text-lg font-semibold text-gray-900 mb-2">{step.title}</h3>
+                  <p class="text-sm text-gray-600">{step.description}</p>
+                </div>
+              </div>
+            </Card>
+            {index < dataFlowSteps.length - 1 && (
+              <div class="hidden lg:block absolute top-1/2 -right-3 transform -translate-y-1/2 z-10">
+                <svg class="w-6 h-6 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      <div class="text-center">
+        <Button href="/architecture" variant="outline" size="lg">
+          查看详细架构
+        </Button>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 核心功能 -->
+  <FeaturesGrid />
+
+  <!-- 成功案例 -->
+  <CaseStudiesShowcase />
+
+  <!-- CTA区域 -->
+  <Section
+    id="cta"
+    background="gradient"
+  >
+    <div class="text-center max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+        开始使用敏捷开发数据底座
+      </h2>
+      <p class="text-xl text-gray-600 mb-8">
+        基于成熟的DHIS2平台，快速构建您的健康信息系统。零编码配置，灵活扩展，开源免费。
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <Button href="/product" variant="primary" size="lg">
+          了解更多
+        </Button>
+        <Button href="/resources#contact" variant="outline" size="lg">
+          联系我们
+        </Button>
+        <Button href="https://dhis2.org" variant="outline" size="lg">
+          访问DHIS2官网
+        </Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
